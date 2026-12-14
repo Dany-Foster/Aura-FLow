@@ -113,6 +113,7 @@ type ThemeState = {
   UpdateTheme: (theme: Theme, mode: "dark" | "light") => void
   SaveCustomTheme: (name: string, baseTheme: Theme, mode: Mode) => void
   SetActiveCustomTheme: (id: string | null) => void
+  setThemeGlobal: (index: keyof ThemeColors, value: string) => void
   setTheme: (index: keyof ThemeColors, color: string) => void
   resetColor: (index: ColorKey) => string
   resetChartPalette: () => void

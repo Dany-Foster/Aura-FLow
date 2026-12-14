@@ -249,7 +249,7 @@ export const ThemeFont = {
         'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
       "--font-mono":
         'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-      "--radius": "0.625rem",
+      "--radius": "1.625rem",
       "--shadow-x": "0",
       "--shadow-y": "1px",
       "--shadow-blur": "3px",
@@ -388,7 +388,7 @@ export const ThemeFont = {
         'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif',
       "--font-mono":
         'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-      "--radius": "0.5rem",
+      "--radius": "5rem",
       "--shadow-x": "0",
       "--shadow-y": "1px",
       "--shadow-blur": "3px",

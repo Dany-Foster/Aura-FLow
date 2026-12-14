@@ -22,16 +22,16 @@ export default function CardTabComponent({
 }: CardProps) {
   return (
     <Card className="w-full gap-1">
-      <CardHeader className="">
+      <CardHeader className="py-0">
         <CardTitle className="text-sm font-medium">{title}</CardTitle>
         <CardAction>
           <ArrowUpRight size={20} />
         </CardAction>
       </CardHeader>
-      <CardContent className="rounded-b-2xl pb-3 text-5xl leading-10 font-medium tracking-tight">
+      <CardContent className="flex h-full items-center rounded-b-2xl py-2 text-5xl leading-10 font-medium tracking-wide">
         {value}
       </CardContent>
-      <CardFooter className="justify-arround flex gap-2 rounded-t-xl">
+      <CardFooter className="justify-arround flex gap-2 rounded-t-xl border-foreground/10">
         <div className="flex items-center gap-1">
           <ArrowUp size={15} className="text-green-500" />
           <p className="text-xs font-semibold text-green-500">{comparaison}</p>

@@ -55,6 +55,7 @@ const SAFE_FONTS = new Set([
     .flat()
     .map((font) => font.cssValue),
 ])
+
 function getSystemTheme(): "dark" | "light" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
@@ -254,6 +255,12 @@ export const useThemeManagementStore = create<ThemeState>((set, get) => ({
     }
     set({ ActiveCustomThemeId: id })
   },
+  setThemeGlobal: (index, value) =>
+    set((state) =>
+      state.ThemeColors
+        ? { ThemeColors: { ...state.ThemeColors, [index]: value } }
+        : {}
+    ),
   setTheme: (index, color) =>
     set((state) =>
       state.ThemeColorCustom

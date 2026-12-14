@@ -27,8 +27,8 @@ export function App() {
       }
     >
       <AppSidebar variant="sidebar" collapsible="icon" />
-      <SidebarInset className="">
-        <header className="sticky flex h-(--header-height) shrink-0 items-center justify-between gap-2 border-b px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
+      <SidebarInset className="h-screen scrollbar-thin scrollbar-thumb-primary scrollbar-track-background overflow-y-scroll">
+        <header className="sticky top-0 z-50 flex h-(--header-height) shrink-0 items-center justify-between gap-2 border-b px-4 backdrop-blur-md transition-all duration-300 ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
           <SidebarTrigger className="ml-2" />
           <div className="flex items-center justify-between gap-2">
             <InputGroup className="w-xs">
@@ -50,9 +50,9 @@ export function App() {
             <PopoverProfil />
           </div>
         </header>
-        <main className="ml-2 px-4 py-2 lg:px-3">
+        <div className="ml-2 px-4 py-2 lg:px-3">
           <Outlet />
-        </main>
+        </div>
       </SidebarInset>
     </SidebarProvider>
   )
