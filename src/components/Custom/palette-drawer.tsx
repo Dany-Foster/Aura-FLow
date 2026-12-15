@@ -16,7 +16,7 @@ import {
 import SelectTheme from "../ui/select-theme"
 import { Slider } from "../ui/slider"
 import CustomisationPallette from "./customisation-pallette"
-import { Select } from "../ui/select"
+import FontComponent from "./font-component"
 
 export default function PalletteDrawer() {
   const [open, setOpen] = useState(false)
@@ -187,12 +187,7 @@ export default function PalletteDrawer() {
               </Button>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
-            <label className="block text-xs leading-6 font-semibold">
-              Police de caractère
-            </label>
-            <Select></Select>
-          </div>
+          <FontComponent />
         </div>
         <DrawerFooter>
           <div className="flex flex-row gap-2">
