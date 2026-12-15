@@ -16,6 +16,7 @@ import {
 import SelectTheme from "../ui/select-theme"
 import { Slider } from "../ui/slider"
 import CustomisationPallette from "./customisation-pallette"
+import { Select } from "../ui/select"
 
 export default function PalletteDrawer() {
   const [open, setOpen] = useState(false)
@@ -186,12 +187,18 @@ export default function PalletteDrawer() {
               </Button>
             </div>
           </div>
+          <div className="flex flex-col gap-2">
+            <label className="block text-xs leading-6 font-semibold">
+              Police de caractère
+            </label>
+            <Select></Select>
+          </div>
         </div>
         <DrawerFooter>
           <div className="flex flex-row gap-2">
             <Button className="flex-1 items-center gap-4">
               <Shuffle className="size-4" />
-              <span className="">ALEATOIRE</span>
+              <span className="">Enregistrer</span>
             </Button>
             <Button
               variant="secondary"

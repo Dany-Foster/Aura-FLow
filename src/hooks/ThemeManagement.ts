@@ -12,6 +12,7 @@ import type {
 import { create } from "zustand"
 
 const THEME_KEY = "Theme"
+
 const COLOR_PREFIX = "aura-flow:custom-colors:"
 const CUSTOM_THEMES_KEY = "aura-flow:custom-themes"
 const ACTIVE_THEME_KEY = "aura-flow:active-custom-theme"
@@ -55,6 +56,8 @@ const SAFE_FONTS = new Set([
     .flat()
     .map((font) => font.cssValue),
 ])
+
+console.log("SAFE_FONTS", SAFE_FONTS)
 
 function getSystemTheme(): "dark" | "light" {
   return window.matchMedia("(prefers-color-scheme: dark)").matches
