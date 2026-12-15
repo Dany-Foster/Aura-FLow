@@ -1,7 +1,7 @@
 import { useThemeManagementStore } from "@/hooks/ThemeManagement"
 import type { ThemeFont } from "@/lib/color-theme"
 import { CircleOff, Palette, Shuffle } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useTheme } from "../theme-provider"
 import { Button } from "../ui/button"
 import {
@@ -29,14 +29,22 @@ export default function PalletteDrawer() {
   )
   // const TimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [valueRadius, setValueRadius] = useState<number | undefined>(() => {
-    if (!themeCustom) return 0
-    const radius = themeCustom["--radius"]
+  const [valueRadius, setValueRadius] = useState<number | undefined>(undefined)
+
+  useEffect(() => {
+    if (!themeCustom) return
+    if (valueRadius != undefined) return
+    const radius = themeCustom?.["--radius"] ?? "0rem"
     if (radius) {
       const value = parseFloat(radius.replace("rem", ""))
-      return value
+      setValueRadius(value)
     }
-  })
+  }, [themeCustom, valueRadius])
+
+  const resetTheme = () => {
+    resetThemeColors()
+    setValueRadius(undefined)
+  }
 
   const handleChangeTheme = (
     theme: keyof typeof ThemeFont,
@@ -120,7 +128,7 @@ export default function PalletteDrawer() {
             </div>
             <div className="flex-1">
               <Slider
-                value={valueRadius}
+                value={valueRadius ?? [0]}
                 min={0}
                 max={2}
                 step={0.01}
@@ -188,7 +196,7 @@ export default function PalletteDrawer() {
             <Button
               variant="secondary"
               className="border-forgroound flex-1 border"
-              onClick={resetThemeColors}
+              onClick={resetTheme}
             >
               Réinitialiser par défaut
             </Button>
