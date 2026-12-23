@@ -1,9 +1,8 @@
-import ButtonCalendar from "@/components/Custom/button-calendar"
-import CardChiffreAffaire from "@/components/Custom/card-tab-component"
-
-import ChartMarge from "@/components/Custom/chart-marge"
-import GroupTableauBord from "@/components/Custom/group-tableau-bord"
 import { Button } from "@/components/ui/button"
+import ButtonCalendar from "@/Features/Dashboard/Components/button-calendar"
+import CardChiffreAffaire from "@/Features/Dashboard/Components/card-tab-component"
+import ChartMarge from "@/Features/Dashboard/Components/chart-marge"
+import GroupTableauBord from "@/Features/Dashboard/Components/group-tableau-bord"
 import { Download } from "lucide-react"
 
 export default function Dashboard() {
