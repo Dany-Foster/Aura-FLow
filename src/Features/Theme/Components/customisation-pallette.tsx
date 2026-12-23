@@ -1,4 +1,4 @@
-import { Button } from "@/Shared/Components/button"
+import { Button } from "@/Shared/components/button"
 import {
   Dialog,
   DialogContent,
@@ -7,9 +7,9 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/Shared/Components/dialog"
-import { Input } from "@/Shared/Components/input"
-import { CustomPalette } from "@/Shared/Components/palette"
+} from "@/Shared/components/dialog"
+import { Input } from "@/Shared/components/input"
+import { CustomPalette } from "@/Shared/components/palette"
 import { Palette } from "lucide-react"
 import type { ChangeEvent } from "react"
 import { useState } from "react"

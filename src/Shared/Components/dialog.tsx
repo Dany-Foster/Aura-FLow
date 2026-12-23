@@ -2,8 +2,8 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 import * as React from "react"
 
-import { Button } from "@/components/ui/button"
 import { XIcon } from "lucide-react"
+import { Button } from "./button"
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />

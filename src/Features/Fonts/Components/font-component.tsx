@@ -1,15 +1,15 @@
-import { Button } from "@/components/ui/button"
+import { Button } from "@/Shared/components/button"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@/Shared/components/popover"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@/components/ui/tooltip"
-import { CaseSensitive, Check, ChevronDown } from "lucide-react"
+} from "@/Shared/components/tooltip"
+import { CaseSensitive, ChevronDown } from "lucide-react"
 import { useState } from "react"
 import FontScrollData from "./font-scroll-data"
 
@@ -56,33 +56,6 @@ export default function FontComponent() {
           />
         </PopoverContent>
       </Popover>
-    </div>
-  )
-}
-
-const FontCard = ({
-  title,
-  categories,
-  onChange,
-  selection,
-}: {
-  title: string
-  categories: string
-  onChange: (title: string) => void
-  selection?: string
-}) => {
-  return (
-    <div
-      className="relative flex w-full cursor-pointer flex-col gap-1 rounded-md px-4 py-2 hover:bg-muted"
-      onClick={() => onChange(title)}
-    >
-      <h1 className="text-md font-semibold">{title}</h1>
-      <p className="text-xs text-muted-foreground">{categories}</p>
-      {selection === title && (
-        <div className="absolute top-2 right-2">
-          <Check className="size-4" />
-        </div>
-      )}
     </div>
   )
 }

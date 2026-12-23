@@ -1,14 +1,15 @@
 import { ThemeFont } from "@/Features/Theme/utils/color-theme"
-import { useThemeManagementStore } from "@/Shared/Hooks/ThemeManagement"
+import { disableTransitionsTemporarily } from "@/Shared/utils/utils"
+import * as React from "react"
+import { useThemeManagementStore } from "./Store/ThemeManagement"
 import type {
   Mode,
   Theme,
   ThemeMode,
   ThemeProviderProps,
   ThemeProviderState,
-} from "@/Shared/Types/Type-data.type"
-import { disableTransitionsTemporarily, isMode } from "@/Shared/Utils/utils"
-import * as React from "react"
+} from "./Types/Theme-type"
+import { isMode } from "./utils/Theme-utils"
 
 const ThemeProviderContext = React.createContext<
   ThemeProviderState | undefined

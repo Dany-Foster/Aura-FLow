@@ -1,16 +1,16 @@
-import { Button } from "@/Shared/Components/button"
+import { Button } from "@/Shared/components/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/Shared/Components/card"
+} from "@/Shared/components/card"
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@/Shared/Components/hover-card"
+} from "@/Shared/components/hover-card"
 import { Ban, Info } from "lucide-react"
 
 export default function CustomRadiusShadow() {

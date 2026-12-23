@@ -1,20 +1,20 @@
-import { BellRing, Plus, Search } from "lucide-react"
-import { Outlet } from "react-router"
-import PalletteDrawer from "../components/Custom/palette-drawer"
-import PopoverProfil from "../components/Custom/popover-profil"
-import AppSidebar from "../components/ui/app-sidebar"
-import { Button } from "../components/ui/button"
+import AppSidebar from "@/Features/App-sidebar/app-sidebar"
+import PopoverProfil from "@/Features/App-sidebar/Components/popover-profil"
+import PalletteDrawer from "@/Features/Theme/Components/palette-drawer"
+import { Button } from "@/Shared/components/button"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "../components/ui/input-group"
+} from "@/Shared/components/input-group"
 import {
   SidebarInset,
   SidebarProvider,
   SidebarSeparator,
   SidebarTrigger,
-} from "../components/ui/sidebar"
+} from "@/Shared/components/sidebar"
+import { BellRing, Plus, Search } from "lucide-react"
+import { Outlet } from "react-router"
 
 export function App() {
   return (

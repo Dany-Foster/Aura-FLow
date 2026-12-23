@@ -1,6 +1,6 @@
 import usePeriode from "@/Features/Dashboard/Hooks/usePeriode"
 import { RevenuData } from "@/Features/Dashboard/Utils/chart-data-chiffre-affaires"
-import { Button } from "@/Shared/Components/button"
+import { Button } from "@/Shared/components/button"
 import {
   Card,
   CardAction,
@@ -8,13 +8,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/Shared/Components/card"
+} from "@/Shared/components/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/Shared/Components/chart"
+} from "@/Shared/components/chart"
 import { ArrowUp, Download } from "lucide-react"
 import { useMemo } from "react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"

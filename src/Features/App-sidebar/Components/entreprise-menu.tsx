@@ -7,13 +7,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/Shared/Components/dropdown-menu"
+} from "@/Shared/components/dropdown-menu"
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/Shared/Components/sidebar"
+} from "@/Shared/components/sidebar"
 import {
   Cable,
   ChevronsUpDown,

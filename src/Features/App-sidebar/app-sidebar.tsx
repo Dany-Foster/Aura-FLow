@@ -1,4 +1,16 @@
-import { datadropMenu } from "@/lib/data.type"
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  useSidebar,
+} from "@/Shared/components/sidebar"
+import EntrepriseMenu from "./Components/entreprise-menu"
+import NavGestionCommercial from "./Components/nav-gestioncommercial"
+import NavParam from "./Components/nav-param"
+import NavRelation from "./Components/nav-relation"
+import NavTravail from "./Components/nav-travail"
+import { datadropMenu } from "./Utils/data.type"
 
 export default function AppSidebar({
   ...props

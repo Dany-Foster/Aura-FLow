@@ -1,13 +1,13 @@
-import { Avatar, AvatarFallback, AvatarImage } from "@/Shared/Components/avatar"
-import { Button } from "@/Shared/Components/button"
+import { Avatar, AvatarFallback, AvatarImage } from "@/Shared/components/avatar"
+import { Button } from "@/Shared/components/button"
 import {
   Popover,
   PopoverContent,
   PopoverHeader,
   PopoverTrigger,
-} from "@/Shared/Components/popover"
-import { Separator } from "@/Shared/Components/separator"
-import { Switch } from "@/Shared/Components/switch"
+} from "@/Shared/components/popover"
+import { Separator } from "@/Shared/components/separator"
+import { Switch } from "@/Shared/components/switch"
 import { LogOut, Moon, Settings, User } from "lucide-react"
 
 export default function PopoverProfil() {

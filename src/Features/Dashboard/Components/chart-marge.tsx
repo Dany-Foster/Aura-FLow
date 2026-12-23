@@ -1,7 +1,7 @@
 import usePeriode from "@/Features/Dashboard/Hooks/usePeriode"
 import { ChartConfigMarge } from "@/Features/Dashboard/Utils/chart-config"
 import { chartData } from "@/Features/Dashboard/Utils/chart-marge"
-import { Button } from "@/Shared/Components/button"
+import { Button } from "@/Shared/components/button"
 import {
   Card,
   CardAction,
@@ -9,12 +9,12 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/Shared/Components/card"
+} from "@/Shared/components/card"
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/Shared/Components/chart"
+} from "@/Shared/components/chart"
 import { Download } from "lucide-react"
 import { useMemo } from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"

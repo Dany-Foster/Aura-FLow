@@ -1,11 +1,11 @@
 import { DateList } from "@/Features/App-sidebar/Utils/data.type"
 import usePeriode from "@/Features/Dashboard/Hooks/usePeriode"
-import { Button } from "@/Shared/Components/button"
+import { Button } from "@/Shared/components/button"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/Shared/Components/popover"
+} from "@/Shared/components/popover"
 import {
   Select,
   SelectContent,
@@ -13,10 +13,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/Shared/Components/select"
-import { Separator } from "@/Shared/Components/separator"
+} from "@/Shared/components/select"
+import { Separator } from "@/Shared/components/separator"
 import { useIsMobile } from "@/Shared/Hooks/use-mobile"
-import { cn } from "@/Shared/Utils/utils"
+import { cn } from "@/Shared/utils/utils"
 import { addDays, format } from "date-fns"
 import { CalendarDays } from "lucide-react"
 import { useCallback, useState } from "react"

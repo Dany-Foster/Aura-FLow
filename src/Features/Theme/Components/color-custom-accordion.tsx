@@ -2,7 +2,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/Shared/Components/accordion"
+} from "@/Shared/components/accordion"
 
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import type { colorsType } from "../Types/Theme-type"

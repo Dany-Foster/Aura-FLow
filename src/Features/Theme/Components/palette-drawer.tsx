@@ -1,5 +1,6 @@
 import FontComponent from "@/Features/Fonts/Components/font-component"
-import { Button } from "@/Shared/Components/button"
+import SelectTheme from "@/Features/Theme/Components/select-theme"
+import { Button } from "@/Shared/components/button"
 import {
   Drawer,
   DrawerContent,
@@ -8,10 +9,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@/Shared/Components/drawer"
-import { ScrollArea } from "@/Shared/Components/scroll-area"
-import SelectTheme from "@/Shared/Components/select-theme"
-import { Slider } from "@/Shared/Components/slider"
+} from "@/Shared/components/drawer"
+import { ScrollArea } from "@/Shared/components/scroll-area"
+import { Slider } from "@/Shared/components/slider"
 import { CircleOff, Palette, Shuffle } from "lucide-react"
 import { useEffect, useState } from "react"
 import { useThemeManagementStore } from "../Store/ThemeManagement"

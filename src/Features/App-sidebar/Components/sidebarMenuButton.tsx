@@ -1,4 +1,4 @@
-import { SidebarMenuButton } from "@/Shared/Components/sidebar"
+import { SidebarMenuButton } from "@/Shared/components/sidebar"
 import { ChevronsUpDown, GalleryVerticalEnd } from "lucide-react"
 
 const Company = {

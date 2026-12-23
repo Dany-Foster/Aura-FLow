@@ -3,14 +3,14 @@ import {
   ListItemColors,
   tabs,
 } from "@/Features/App-sidebar/Utils/data.type"
-import { Accordion } from "@/Shared/Components/accordion"
-import { ScrollArea } from "@/Shared/Components/scroll-area"
+import { Accordion } from "@/Shared/components/accordion"
+import { ScrollArea } from "@/Shared/components/scroll-area"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@/Shared/Components/tabs"
+} from "@/Shared/components/tabs"
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import ChartColorCustom from "./chart-color-custom"
 import ColorCustom from "./color-custom-accordion"

@@ -1,5 +1,5 @@
-import { Badge } from "@/Shared/Components/badge"
-import { Button } from "@/Shared/Components/button"
+import { Badge } from "@/Shared/components/badge"
+import { Button } from "@/Shared/components/button"
 import {
   Card,
   CardAction,
@@ -8,8 +8,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/Shared/Components/card"
-import EmptyCustom from "@/Shared/Components/empty-custom"
+} from "@/Shared/components/card"
+import EmptyCustom from "@/Shared/components/empty-custom"
 import {
   Popover,
   PopoverContent,
@@ -17,8 +17,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@/Shared/Components/popover"
-import { Tabs, TabsList, TabsTrigger } from "@/Shared/Components/tabs"
+} from "@/Shared/components/popover"
+import { Tabs, TabsList, TabsTrigger } from "@/Shared/components/tabs"
 import { GalleryVerticalEnd, Ghost } from "lucide-react"
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import type { ItemColorSelected } from "../Types/Theme-type"

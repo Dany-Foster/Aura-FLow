@@ -1,10 +1,5 @@
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-} from "@/components/ui/empty"
 import type { LucideIcon } from "lucide-react"
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia } from "./empty"
 export default function EmptyCustom({
   text,
   icon: Icon,

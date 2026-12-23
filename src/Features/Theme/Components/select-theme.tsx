@@ -1,6 +1,3 @@
-import { useThemeManagementStore } from "@/hooks/ThemeManagement"
-import type { Theme } from "@/lib/Type-data.type"
-import { useTheme } from "../theme-provider"
 import {
   Select,
   SelectContent,
@@ -9,8 +6,11 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from "./select"
-import { ThemeFont } from "@/lib/color-theme"
+} from "@/Shared/components/select"
+import { useThemeManagementStore } from "../Store/ThemeManagement"
+import { useTheme } from "../theme-provider"
+import type { Theme } from "../Types/Theme-type"
+import { ThemeFont } from "../utils/color-theme"
 export default function SelectTheme() {
   const { themeMode, setTheme } = useTheme()
   const builtIns = useThemeManagementStore((state) => state.AllTheme)

@@ -5,7 +5,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/Shared/Components/card"
+} from "@/Shared/components/card"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 
 type CardProps = {

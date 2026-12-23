@@ -1,6 +1,4 @@
-import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Spinner } from "@/Shared/Components/spinner"
+import { Spinner } from "@/Shared/components/spinner"
 import useTimeout from "@/Shared/Hooks/useTimeout"
 import { useQuery } from "@tanstack/react-query"
 import { Search } from "lucide-react"
@@ -10,6 +8,8 @@ import type { ApiFont } from "../Types/ApiType"
 import type { TypeFontSearch } from "../Types/SelectionTypeFont"
 import { FontCard } from "./font-card"
 import LoadFont from "./load-font"
+import { Input } from "@/Shared/components/input"
+import { ScrollArea } from "@/Shared/components/scroll-area"
 
 export default function FontScrollData({
   fontselected,

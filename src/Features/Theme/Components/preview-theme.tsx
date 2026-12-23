@@ -1,4 +1,4 @@
-import { Card, CardContent } from "@/Shared/Components/card"
+import { Card, CardContent } from "@/Shared/components/card"
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import type { ItemColorSelected } from "../Types/Theme-type"
 import CustomColorPrimary, {

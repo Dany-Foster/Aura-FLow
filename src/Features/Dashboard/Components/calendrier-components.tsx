@@ -1,6 +1,6 @@
 import { type DateRange } from "react-day-picker"
 
-import { Calendar } from "@/Shared/Components/calendar"
+import { Calendar } from "@/Shared/components/calendar"
 import { fr } from "date-fns/locale"
 
 export function CalendarCustomDays({

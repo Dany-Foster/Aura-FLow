@@ -1,5 +1,5 @@
 import { ThemeFont } from "@/Features/Theme/utils/color-theme"
-import { FONT_CATALOG } from "@/Shared/Utils/font-catalog"
+import { FONT_CATALOG } from "@/Features/Theme/utils/font-catalog"
 import { create } from "zustand"
 import type {
   ColorKey,

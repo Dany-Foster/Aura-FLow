@@ -5,7 +5,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@/Shared/Components/sidebar"
+} from "@/Shared/components/sidebar"
 import React from "react"
 import { NavLink } from "react-router"
 
