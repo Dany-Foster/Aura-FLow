@@ -62,7 +62,6 @@ export default function ChartColorCustom() {
                   key={`${key}-${colors[key]}`}
                   colorKey={key}
                   label={label}
-                  color={colors[key]}
                 />
               ))}
             </CardContent>
@@ -78,7 +77,6 @@ export default function ChartColorCustom() {
                   key={`${key}-${colors[key]}`}
                   colorKey={key}
                   label={label}
-                  color={colors[key]}
                 />
               ))}
             </CardContent>

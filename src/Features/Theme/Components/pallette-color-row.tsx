@@ -33,7 +33,6 @@ export function PalletteColorRow({
     if (!value) {
       return
     }
-
     timeoutRef.current = setTimeout(() => {
       // La couleur est appliquée uniquement
       // après que le sélecteur est resté immobile
@@ -42,6 +41,8 @@ export function PalletteColorRow({
         setThemeColor(colorKey, value)
     }, 300)
   }
+
+  console.log(hex)
 
   if (!actualColor) return null
 
@@ -56,7 +57,7 @@ export function PalletteColorRow({
           aria-label={`Choisir la couleur ${label}`}
           className="absolute inset-0 size-full cursor-pointer opacity-0"
           type="color"
-          value={toHex(actualColor)}
+          value={actualColor}
           onChange={(event) => applyHex(event.target.value)}
         />
       </label>

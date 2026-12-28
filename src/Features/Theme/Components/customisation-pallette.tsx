@@ -11,13 +11,21 @@ import {
 import { CustomPalette } from "@/Shared/components/palette"
 import { Palette } from "lucide-react"
 import { useState } from "react"
-import { ColorStateManagement, LoadColor } from "../Store/ColorManagement"
+import {
+  CloseCustomColor,
+  ColorStateManagement,
+  LoadColor,
+} from "../Store/ColorManagement"
 import PersonnalisationTabs from "./personnlisation-tabs"
 
 export default function CustomisationPallette() {
   const [open, setOpen] = useState(false)
   const setColorsState = ColorStateManagement((state) => state.setInitialColors)
   const handleOpenChange = (next: boolean) => {
+    if (!next) {
+      setOpen(next)
+      CloseCustomColor()
+    }
     setOpen(next)
     setColorsState(LoadColor())
   }

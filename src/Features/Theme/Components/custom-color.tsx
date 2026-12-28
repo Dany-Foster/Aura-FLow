@@ -99,7 +99,7 @@ export function CustomColorSecondary() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
 
   const style = {
     "--badge-variable-bg":
@@ -142,7 +142,7 @@ export function CustomColorBase() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   const style = {
     "--background-variable-bg":
       ThemeColor && ItemColorSelected?.name === "background"
@@ -228,7 +228,7 @@ export function CustomColorCard() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   const style = {
     "--card-variable-bg":
       ThemeColor && ItemColorSelected?.name === "card"
@@ -294,7 +294,7 @@ export function CustomColorPopover() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   return (
     <>
       {ThemeColor && ItemColorSelected?.name === "popover" ? (
@@ -342,7 +342,7 @@ export function CustomColorMuted() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   return (
     <div className="flex min-h-full flex-col items-center justify-center gap-4">
       {ThemeColor && ItemColorSelected?.name === "muted" ? (
@@ -376,7 +376,7 @@ export function CustomColorAccent() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   if (!ThemeColor || ItemColorSelected?.name !== "accent") {
     return <ErrorColor />
   }
@@ -421,7 +421,7 @@ export function CustomColorDestructive() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
   if (!ThemeColor || ItemColorSelected?.name !== "destructive-element") {
     return <ErrorColor />
   }
@@ -457,7 +457,7 @@ export function CustomColorSidebar() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
 
   if (!ThemeColor || ItemColorSelected?.name !== "sidebar") {
     return <ErrorColor />
@@ -508,7 +508,7 @@ export function CustomColorSidebar() {
 }
 
 export function CustomColorGallery() {
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
 
   if (!ThemeColor) {
     return <ErrorColor />

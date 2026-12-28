@@ -20,6 +20,29 @@ const COLOR_KEYS: Partial<ColorKey>[] = [
   "--accent-foreground",
   "--destructive",
   "--destructive-foreground",
+  "--sidebar",
+  "--sidebar-accent",
+  "--sidebar-accent-foreground",
+  "--sidebar-border",
+  "--sidebar-foreground",
+  "--sidebar-primary",
+  "--sidebar-primary-foreground",
+  "--sidebar-ring",
+  "--chart-1",
+  "--chart-2",
+  "--chart-3",
+  "--chart-4",
+  "--chart-5",
+  "--chart-6",
+  "--chart-7",
+  "--chart-8",
+  "--chart-highlight",
+  "--sidebar-accent-foreground",
+  "--sidebar-border",
+  "--sidebar-foreground",
+  "--sidebar-primary",
+  "--sidebar-primary-foreground",
+  "--sidebar-ring",
 ]
 
 export const LoadColor = () => {
@@ -97,4 +120,8 @@ export const ColorStateManagement = create<ColorState>((set, get) => ({
 
 export const SetItemColorSelected = (name: string) => {
   useThemeManagementStore.setState({ ItemColorSelected: { name } })
+}
+
+export const CloseCustomColor = () => {
+  ColorStateManagement.getState().DeleteAllColors()
 }
