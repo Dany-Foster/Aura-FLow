@@ -20,6 +20,7 @@ import {
 } from "@/Shared/components/popover"
 import { Tabs, TabsList, TabsTrigger } from "@/Shared/components/tabs"
 import { GalleryVerticalEnd, Ghost } from "lucide-react"
+import { ColorStateManagement } from "../Store/ColorManagement"
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import type { ItemColorSelected } from "../Types/Theme-type"
 
@@ -27,7 +28,7 @@ export default function CustomColorPrimary() {
   const ItemColorSelected: ItemColorSelected | null = useThemeManagementStore(
     (state) => state.ItemColorSelected
   )
-  const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const ThemeColor = ColorStateManagement((state) => state.CustomColors)
 
   const style = {
     "--tab-trigger-variable-bg":
@@ -228,7 +229,6 @@ export function CustomColorCard() {
     (state) => state.ItemColorSelected
   )
   const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
-
   const style = {
     "--card-variable-bg":
       ThemeColor && ItemColorSelected?.name === "card"
@@ -295,7 +295,6 @@ export function CustomColorPopover() {
     (state) => state.ItemColorSelected
   )
   const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
-
   return (
     <>
       {ThemeColor && ItemColorSelected?.name === "popover" ? (
@@ -344,7 +343,6 @@ export function CustomColorMuted() {
     (state) => state.ItemColorSelected
   )
   const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
-
   return (
     <div className="flex min-h-full flex-col items-center justify-center gap-4">
       {ThemeColor && ItemColorSelected?.name === "muted" ? (
@@ -379,7 +377,6 @@ export function CustomColorAccent() {
     (state) => state.ItemColorSelected
   )
   const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
-
   if (!ThemeColor || ItemColorSelected?.name !== "accent") {
     return <ErrorColor />
   }
@@ -425,7 +422,6 @@ export function CustomColorDestructive() {
     (state) => state.ItemColorSelected
   )
   const ThemeColor = useThemeManagementStore((state) => state.ThemeColorCustom)
-
   if (!ThemeColor || ItemColorSelected?.name !== "destructive-element") {
     return <ErrorColor />
   }

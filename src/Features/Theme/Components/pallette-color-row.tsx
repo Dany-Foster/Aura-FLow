@@ -3,21 +3,26 @@ import { Input } from "@/Shared/components/input"
 import { toHex } from "@/Shared/utils/utils"
 import { RotateCcw } from "lucide-react"
 import { useRef, useState } from "react"
-import { useThemeManagementStore } from "../Store/ThemeManagement"
+import { useShallow } from "zustand/react/shallow"
+import { ColorStateManagement } from "../Store/ColorManagement"
 import type { ColorKey } from "../Types/Theme-type"
 
 export function PalletteColorRow({
   colorKey,
   label,
-  color,
 }: {
   colorKey: ColorKey
   label: string
-  color: string
 }) {
-  const [hex, setHex] = useState<string>(() => toHex(color))
-  const setThemeColor = useThemeManagementStore((state) => state.setTheme)
-  const resetColor = useThemeManagementStore((state) => state.resetColor)
+  const setThemeColor = ColorStateManagement((state) => state.ChangeColors)
+  const actualColor = ColorStateManagement(
+    useShallow((state) => state.CustomColors?.[colorKey])
+  )
+
+  const [hex, setHex] = useState<string>(() =>
+    toHex(actualColor ? actualColor : "#000")
+  )
+  const resetColor = ColorStateManagement((state) => state.resetColor)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const applyHex = (value: string) => {
@@ -38,18 +43,20 @@ export function PalletteColorRow({
     }, 300)
   }
 
+  if (!actualColor) return null
+
   return (
     <div className="flex items-center gap-2.5">
       <label
         className="relative size-8 shrink-0 overflow-hidden rounded-md border shadow-sm"
-        style={{ backgroundColor: color }}
+        style={{ backgroundColor: actualColor }}
         title={`Choisir la couleur : ${label}`}
       >
         <Input
           aria-label={`Choisir la couleur ${label}`}
           className="absolute inset-0 size-full cursor-pointer opacity-0"
           type="color"
-          value={toHex(color)}
+          value={toHex(actualColor)}
           onChange={(event) => applyHex(event.target.value)}
         />
       </label>

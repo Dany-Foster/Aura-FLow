@@ -11,21 +11,20 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/Shared/components/tabs"
-import { useThemeManagementStore } from "../Store/ThemeManagement"
+import { SetItemColorSelected } from "../Store/ColorManagement"
 import ChartColorCustom from "./chart-color-custom"
 import ColorCustom from "./color-custom-accordion"
-import CustomRadiusShadow from "./custom-radius-shadow"
+import CustomRadiusShadow from "./custom-shadow"
 import PreviewTheme from "./preview-theme"
 
 export default function PersonnalisationTabs() {
-  const selectColor = useThemeManagementStore((state) => state.setColorSelected)
   const onValueChange = (value: string[]) => {
     if (!value[0]) {
-      selectColor("")
+      SetItemColorSelected("")
       return
     }
     ListItemColors.forEach((item) => {
-      if (value[0].includes(item.name)) selectColor(item.name)
+      if (value[0].includes(item.name)) SetItemColorSelected(item.name)
     })
   }
 

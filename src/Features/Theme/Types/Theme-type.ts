@@ -17,6 +17,7 @@ type ThemeColors = {
   "--accent-foreground": string
   "--destructive": string
   "--destructive-foreground": string
+
   "--border": string
   "--input": string
   "--ring": string
@@ -115,9 +116,7 @@ type ThemeState = {
   SetActiveCustomTheme: (id: string | null) => void
   setThemeGlobal: (index: keyof ThemeColors, value: string) => void
   setTheme: (index: keyof ThemeColors, color: string) => void
-  resetColor: (index: ColorKey) => string
   resetChartPalette: () => void
-  setColorSelected: (name: string) => void
 }
 
 type ColorKey = Extract<keyof ThemeColors, string>

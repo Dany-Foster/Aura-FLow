@@ -8,39 +8,18 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/Shared/components/dialog"
-import { Input } from "@/Shared/components/input"
 import { CustomPalette } from "@/Shared/components/palette"
 import { Palette } from "lucide-react"
-import type { ChangeEvent } from "react"
 import { useState } from "react"
-import { useThemeManagementStore } from "../Store/ThemeManagement"
-import { useTheme } from "../theme-provider"
+import { ColorStateManagement, LoadColor } from "../Store/ColorManagement"
 import PersonnalisationTabs from "./personnlisation-tabs"
 
 export default function CustomisationPallette() {
   const [open, setOpen] = useState(false)
-  const [creating, setCreating] = useState(false)
-  const [themeName, setThemeName] = useState("")
-  const { themeMode } = useTheme()
-  const reset = useThemeManagementStore((state) => state.Reset)
-  const load = useThemeManagementStore((state) => state.UpdateThemeCustom)
-  const save = useThemeManagementStore((state) => state.SaveCustomTheme)
-  const draft = useThemeManagementStore((state) => state.ThemeColorCustom)
+  const setColorsState = ColorStateManagement((state) => state.setInitialColors)
   const handleOpenChange = (next: boolean) => {
     setOpen(next)
-    if (!next) {
-      setCreating(false)
-      setThemeName("")
-      reset()
-    } else load(themeMode.theme, themeMode.mode)
-  }
-  const validate = () => {
-    if (!themeName.trim() || !draft) return
-    save(themeName, themeMode.theme, themeMode.mode)
-    setCreating(false)
-    setThemeName("")
-    reset()
-    setOpen(false)
+    setColorsState(LoadColor())
   }
 
   return (
@@ -66,15 +45,20 @@ export default function CustomisationPallette() {
           <PersonnalisationTabs />
         </div>
         <DialogFooter className="">
-          <div className="flex w-full justify-end">
-            {!creating ? (
+          <div className="flex w-full justify-end gap-2">
+            <Button type="button" variant="outline" className="w-auto">
+              Enregistrer les couleurs
+            </Button>
+            <Button type="button" variant="destructive" className="w-auto">
+              Reinitialiser
+            </Button>
+            {/* {!creating ? (
               <Button
                 type="button"
                 variant="outline"
                 className="w-auto"
-                onClick={() => setCreating(true)}
               >
-                Validation du thème
+                Enregistrer les couleurs
               </Button>
             ) : (
               <div className="flex w-full items-center gap-2">
@@ -107,7 +91,7 @@ export default function CustomisationPallette() {
                   Annuler
                 </Button>
               </div>
-            )}
+            )} */}
           </div>
         </DialogFooter>
       </DialogContent>

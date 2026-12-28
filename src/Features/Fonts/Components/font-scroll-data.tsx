@@ -1,3 +1,5 @@
+import { Input } from "@/Shared/components/input"
+import { ScrollArea } from "@/Shared/components/scroll-area"
 import { Spinner } from "@/Shared/components/spinner"
 import useTimeout from "@/Shared/Hooks/useTimeout"
 import { useQuery } from "@tanstack/react-query"
@@ -8,8 +10,6 @@ import type { ApiFont } from "../Types/ApiType"
 import type { TypeFontSearch } from "../Types/SelectionTypeFont"
 import { FontCard } from "./font-card"
 import LoadFont from "./load-font"
-import { Input } from "@/Shared/components/input"
-import { ScrollArea } from "@/Shared/components/scroll-area"
 
 export default function FontScrollData({
   fontselected,
@@ -29,11 +29,6 @@ export default function FontScrollData({
     queryFn: () => LoadFonts,
   })
 
-  const [length] = useState(() => {
-    if (!fonts) return 0
-    return fonts.length
-  })
-
   useEffect(() => {
     const element = lastRef.current
 
@@ -41,7 +36,7 @@ export default function FontScrollData({
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && pagination <= fonts.length) {
           setVisible(entry.isIntersecting)
         }
       },
@@ -55,17 +50,15 @@ export default function FontScrollData({
     return () => {
       observer.disconnect()
     }
-  }, [length, pagination])
+  }, [pagination, fonts])
 
   useEffect(() => {
-    if (!value.length) return
     const font = fonts.find((items) => items.family === fontselected)
     if (!font) return
-    console.log(font)
-  }, [value, fonts, fontselected])
+  }, [fonts, fontselected])
 
   useTimeout(() => {
-    if (visible) {
+    if (visible && pagination <= fonts.length) {
       setPagination((prev) => prev + 10)
     }
   }, 2000)
@@ -106,7 +99,7 @@ export default function FontScrollData({
           ))}
           {isPending || (isError === true && <LoadFont />)}
           <div ref={lastRef} className="h-1 w-full"></div>
-          {visible && value.length === 0 && (
+          {visible && value.length === 0 && pagination <= fonts.length && (
             <div className="flex w-full items-center gap-2 px-4">
               <Spinner />
               <span className="text-sm leading-tight font-semibold tracking-wide">
@@ -119,3 +112,5 @@ export default function FontScrollData({
     </>
   )
 }
+
+function loadGoogleFonts() {}

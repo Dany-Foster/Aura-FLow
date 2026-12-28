@@ -34,7 +34,6 @@ export default function ColorCustom({
             key={index}
             colorKey={color.index}
             label={color.name}
-            color={colorActuel[color.index]}
           />
         ))}
       </AccordionContent>
