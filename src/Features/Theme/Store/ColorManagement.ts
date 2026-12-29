@@ -47,17 +47,20 @@ const COLOR_KEYS: Partial<ColorKey>[] = [
 
 export const LoadColor = () => {
   const Theme = useThemeManagementStore.getState().ThemeColorCustom
+  if (Theme === undefined) return
   if (!Theme) return
 
   return Object.fromEntries(
     COLOR_KEYS.map((color) => [color, Theme[color]])
-  ) as Partial<ThemeColors>
+  ) as Partial<ThemeColors> | null | undefined
 }
 
+type ColorType = Partial<ThemeColors> | null | undefined
+
 interface ColorState {
-  InitialColors: Partial<ThemeColors> | null
-  CustomColors: Partial<ThemeColors> | null
-  setInitialColors: (colors: Partial<ThemeColors> | undefined) => void
+  InitialColors: ColorType
+  CustomColors: ColorType
+  setInitialColors: (colors: ColorType) => void
   resetCustomColors: () => void
   resetColor: (key: ColorKey) => string
   ChangeColors: (key: ColorKey, value: string) => void
@@ -124,4 +127,8 @@ export const SetItemColorSelected = (name: string) => {
 
 export const CloseCustomColor = () => {
   ColorStateManagement.getState().DeleteAllColors()
+}
+
+export const ReadCustomColor = (color: ColorType) => {
+  ColorStateManagement.getState().setInitialColors(color)
 }

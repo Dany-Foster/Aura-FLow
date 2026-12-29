@@ -13,6 +13,7 @@ import {
 import { ScrollArea } from "@/Shared/components/scroll-area"
 import { Palette, Shuffle } from "lucide-react"
 import { useState } from "react"
+import { CloseCustomColor } from "../Store/ColorManagement"
 import { useThemeManagementStore } from "../Store/ThemeManagement"
 import { useTheme } from "../theme-provider"
 import type { ThemeFont } from "../utils/color-theme"
@@ -32,6 +33,7 @@ export default function PalletteDrawer() {
     setOpen(next)
     if (!next) {
       reset()
+      CloseCustomColor()
     } else load(themeMode.theme, themeMode.mode)
   }
 
@@ -48,6 +50,7 @@ export default function PalletteDrawer() {
 
   return (
     <Drawer
+      // disablePointerDismissal
       open={open}
       modal="trap-focus"
       onOpenChange={handleOpenChange}

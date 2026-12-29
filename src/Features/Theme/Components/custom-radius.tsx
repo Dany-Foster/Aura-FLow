@@ -22,7 +22,7 @@ export default function CustomRadius() {
     const value = ValueRadius()
     if (valueRadius === value) return
     setValueRadius(value)
-  }, [valueRadius, themeCustom])
+  }, [valueRadius, themeCustom, ValueRadius])
 
   const OnValueRadiusChange = (value: number | readonly number[]) => {
     if (value instanceof Array) value = value[0]

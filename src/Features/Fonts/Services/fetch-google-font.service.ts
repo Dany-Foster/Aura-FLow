@@ -6,11 +6,10 @@ const fetchGoogleFonts = async () => {
     `https://www.googleapis.com/webfonts/v1/webfonts?key=${key}`
   )
 
+  const json = await response.json()
   if (!response.ok) {
     throw new Error("Failed to fetch Google Fonts")
   }
-
-  const json = await response.json()
   return json
 }
 

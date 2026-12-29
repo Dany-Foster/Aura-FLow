@@ -3,7 +3,7 @@ import { Skeleton } from "@/Shared/components/skeleton"
 export default function LoadFont() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2">
-      {Array.from({ length: 5 }, (_, index) => (
+      {Array.from({ length: 4 }, (_, index) => (
         <FontSkeletonCard key={index} />
       ))}
     </div>

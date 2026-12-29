@@ -42,8 +42,8 @@ export default function PreviewTheme() {
     }
   }
   return (
-    <div className="hidden w-1/2 flex-col items-end gap-2 md:flex">
-      <Card className="flex min-h-102 w-full justify-center">
+    <div className="hidden flex-col items-end gap-2 md:flex lg:w-1/2">
+      <Card className="hidden min-h-102 w-full justify-center lg:flex">
         <CardContent className="h-full">{render()}</CardContent>
       </Card>
     </div>
